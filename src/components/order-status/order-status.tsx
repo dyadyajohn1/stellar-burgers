@@ -2,16 +2,18 @@ import { OrderStatusUI } from '@ui';
 
 import type { OrderStatusProps } from './type';
 
-const STATUS_TEXT: Record<string, string | undefined> = {
+const STATUS_TEXT: Record<string, string> = {
   pending: 'Готовится',
   done: 'Выполнен',
   created: 'Создан',
+  canceled: 'Отменён',
 };
 
-const STATUS_COLOR: Record<string, string | undefined> = {
+const STATUS_COLOR: Record<string, string> = {
+  created: '#F2F2F3',
   pending: '#E52B1A',
   done: '#00CCCC',
-  created: '#F2F2F3',
+  canceled: '#E52B1A',
 };
 
 const UNKNOWN_STATUS_TEXT = 'Неизвестен';
