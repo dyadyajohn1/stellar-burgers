@@ -1,15 +1,10 @@
-import { BurgerIngredients, BurgerConstructor } from '@components';
+import { ConstructorPageUI } from '@ui-pages';
 
-import styles from './constructor-page.module.css';
+import { selectIngredientsLoading } from '@services/slices/ingredientsSlice';
+import { useSelector } from '@services/store';
 
-export const ConstructorPage = (): React.JSX.Element => (
-  <main className={styles.containerMain}>
-    <h1 className={`${styles.title} text text_type_main-large mt-10 mb-5 pl-5`}>
-      Соберите бургер
-    </h1>
-    <div className={`${styles.main} pl-5 pr-5`}>
-      <BurgerIngredients />
-      <BurgerConstructor />
-    </div>
-  </main>
-);
+export const ConstructorPage = (): React.JSX.Element => {
+  const isIngredientsLoading = useSelector(selectIngredientsLoading);
+
+  return <ConstructorPageUI isIngredientsLoading={isIngredientsLoading} />;
+};
