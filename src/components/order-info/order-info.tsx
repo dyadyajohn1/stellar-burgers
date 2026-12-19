@@ -1,42 +1,60 @@
-import { Preloader, OrderInfoUI } from '@ui';
-import { useMemo } from 'react';
+import { OrderInfoUI, Preloader } from '@ui';
+import { useEffect, useMemo } from 'react';
+import { useParams } from 'react-router-dom';
+
+import { selectIngredients } from '@services/slices/ingredientsSlice';
+import {
+  fetchOrderByNumber,
+  selectOrderInfo,
+  selectOrderInfoError,
+  selectOrderInfoLoading,
+} from '@services/slices/orderInfoSlice';
+import { useDispatch, useSelector } from '@services/store';
 
 import type { TIngredient } from '@utils-types';
 
+type TIngredientsWithCount = Record<string, TIngredient & { count: number }>;
+
 export const OrderInfo = (): React.JSX.Element => {
-  /** TODO: взять переменные orderData и ingredients из стора */
-  const orderData = {
-    createdAt: '',
-    ingredients: [],
-    _id: '',
-    status: '',
-    name: '',
-    updatedAt: 'string',
-    number: 0,
-  };
+  const dispatch = useDispatch();
+  const { number } = useParams<{ number: string }>();
 
-  const ingredients: TIngredient[] = [];
+  const orderData = useSelector(selectOrderInfo);
+  const isLoading = useSelector(selectOrderInfoLoading);
+  const error = useSelector(selectOrderInfoError);
+  const ingredients = useSelector(selectIngredients);
 
-  /* Готовим данные для отображения */
+  const orderNumber = Number(number);
+
+  useEffect(() => {
+    if (Number.isNaN(orderNumber)) {
+      return;
+    }
+
+    void dispatch(fetchOrderByNumber(orderNumber));
+  }, [dispatch, orderNumber]);
+
   const orderInfo = useMemo(() => {
-    if (!orderData || !ingredients.length) return null;
+    if (!orderData || !ingredients.length) {
+      return null;
+    }
 
     const date = new Date(orderData.createdAt);
 
-    type TIngredientsWithCount = Record<string, TIngredient & { count: number }>;
+    const ingredientsInfo = orderData.ingredients.reduce<TIngredientsWithCount>(
+      (acc, id) => {
+        const ingredient = ingredients.find((item) => item._id === id);
 
-    const ingredientsInfo = orderData.ingredients.reduce(
-      (acc: TIngredientsWithCount, item) => {
-        if (!acc[item]) {
-          const ingredient = ingredients.find((ing) => ing._id === item);
-          if (ingredient) {
-            acc[item] = {
-              ...ingredient,
-              count: 1,
-            };
-          }
+        if (!ingredient) {
+          return acc;
+        }
+
+        const existing = acc[id];
+
+        if (existing) {
+          acc[id] = { ...existing, count: existing.count + 1 };
         } else {
-          acc[item].count++;
+          acc[id] = { ...ingredient, count: 1 };
         }
 
         return acc;
@@ -45,17 +63,20 @@ export const OrderInfo = (): React.JSX.Element => {
     );
 
     const total = Object.values(ingredientsInfo).reduce(
-      (acc, item) => acc + item.price * item.count,
+      (sum, item) => sum + item.price * item.count,
       0
     );
 
-    return {
-      ...orderData,
-      ingredientsInfo,
-      date,
-      total,
-    };
+    return { ...orderData, ingredientsInfo, date, total };
   }, [orderData, ingredients]);
+
+  if (isLoading) {
+    return <Preloader />;
+  }
+
+  if (error) {
+    return <p className="text text_type_main-medium mt-10 pl-5">{error}</p>;
+  }
 
   if (!orderInfo) {
     return <Preloader />;
