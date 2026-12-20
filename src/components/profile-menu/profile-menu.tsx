@@ -10,14 +10,9 @@ export const ProfileMenu = (): React.JSX.Element => {
   const { pathname } = useLocation();
 
   const handleLogout = (): void => {
-    void dispatch(logoutUser())
-      .unwrap()
-      .then(() => {
-        void navigate('/login', { replace: true });
-      })
-      .catch(() => {
-        void navigate('/login', { replace: true });
-      });
+    void dispatch(logoutUser()).finally(() => {
+      void navigate('/login', { replace: true });
+    });
   };
 
   return <ProfileMenuUI handleLogout={handleLogout} pathname={pathname} />;
