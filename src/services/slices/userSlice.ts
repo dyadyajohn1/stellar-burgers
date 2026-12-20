@@ -66,7 +66,7 @@ export const logoutUser = createAsyncThunk<void, void>('user/logout', async () =
   try {
     await logoutApi();
   } catch {
-    // сервер недоступен
+    // выходим даже при ошибке запроса
   } finally {
     localStorage.removeItem('refreshToken');
     deleteCookie('accessToken');
@@ -112,7 +112,6 @@ const userSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      //регистрация
       .addCase(registerUser.pending, (state) => {
         state.isLoading = true;
         state.error = null;
@@ -126,7 +125,6 @@ const userSlice = createSlice({
         state.isLoading = false;
         state.error = action.payload ?? 'Не удалось зарегистрироваться';
       })
-      //вход
       .addCase(loginUser.pending, (state) => {
         state.isLoading = true;
         state.error = null;
@@ -140,7 +138,6 @@ const userSlice = createSlice({
         state.isLoading = false;
         state.error = action.payload ?? 'Не удалось войти';
       })
-      //выход
       .addCase(logoutUser.pending, (state) => {
         state.isLoading = true;
       })
@@ -154,7 +151,6 @@ const userSlice = createSlice({
         state.user = null;
         state.isAuthChecked = true;
       })
-      //проверка авторизации при загрузке
       .addCase(checkUserAuth.fulfilled, (state, action) => {
         state.user = action.payload;
         state.isAuthChecked = true;
@@ -163,7 +159,6 @@ const userSlice = createSlice({
         state.user = null;
         state.isAuthChecked = true;
       })
-      //обновить информацию о пользователе
       .addCase(updateUser.pending, (state) => {
         state.isLoading = true;
         state.error = null;
@@ -182,7 +177,6 @@ const userSlice = createSlice({
 export const { clearUserError } = userSlice.actions;
 export const userReducer = userSlice.reducer;
 
-// Селекторы
 export const selectUser = (state: RootState): TUser | null => state.user.user;
 
 export const selectIsAuthenticated = (state: RootState): boolean =>

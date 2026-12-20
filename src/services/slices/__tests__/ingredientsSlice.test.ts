@@ -32,10 +32,18 @@ describe('ingredientsSlice reducer', () => {
   });
 
   test('обрабатывает fetchIngredients.pending', (): void => {
-    const state = { items: mockIngredients, isLoading: false, error: null };
+    const state = {
+      items: mockIngredients,
+      isLoading: false,
+      error: 'Старая ошибка',
+    };
     const result = ingredientsReducer(state, fetchIngredients.pending('request-id'));
 
-    expect(result).toEqual({ items: mockIngredients, isLoading: true, error: null });
+    expect(result).toEqual({
+      items: mockIngredients,
+      isLoading: true,
+      error: null,
+    });
   });
 
   test('обрабатывает fetchIngredients.fulfilled и сохраняет ингредиенты', (): void => {

@@ -33,7 +33,7 @@ export const Login = (): React.JSX.Element => {
         void navigate(from ?? '/', { replace: true });
       })
       .catch(() => {
-        // текст ошибки
+        // ошибка уже в store
       });
   };
 

@@ -37,7 +37,7 @@ export const Register = (): React.JSX.Element => {
         void navigate(from ?? '/', { replace: true });
       })
       .catch(() => {
-        // ошибка в store
+        // ошибка уже в store
       });
   };
 

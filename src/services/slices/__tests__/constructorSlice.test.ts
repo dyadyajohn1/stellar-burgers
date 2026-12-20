@@ -84,8 +84,11 @@ describe('burgerConstructor reducer', () => {
   test('addIngredient добавляет булку в конструктор', (): void => {
     const result = constructorReducer(undefined, addIngredient(mockBun));
 
-    expect(result.bun).toMatchObject(mockBun);
-    expect(typeof result.bun?.id).toBe('string');
+    expect(result.bun).toMatchObject({
+      ...mockBun,
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+      id: expect.any(String),
+    });
     expect(result.ingredients).toEqual([]);
   });
 
@@ -96,10 +99,16 @@ describe('burgerConstructor reducer', () => {
 
     expect(withSauce.bun).toBeNull();
     expect(withSauce.ingredients).toHaveLength(2);
-    expect(withSauce.ingredients[0]).toMatchObject(mockMain);
-    expect(withSauce.ingredients[1]).toMatchObject(mockSauce);
-    expect(typeof withSauce.ingredients[0].id).toBe('string');
-    expect(typeof withSauce.ingredients[1].id).toBe('string');
+    expect(withSauce.ingredients[0]).toMatchObject({
+      ...mockMain,
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+      id: expect.any(String),
+    });
+    expect(withSauce.ingredients[1]).toMatchObject({
+      ...mockSauce,
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+      id: expect.any(String),
+    });
   });
 
   test('addIngredient заменяет булку и не меняет массив ингредиентов', (): void => {
@@ -116,9 +125,12 @@ describe('burgerConstructor reducer', () => {
 
     const result = constructorReducer(state, addIngredient(newBun));
 
-    expect(result.bun).toMatchObject(newBun);
-    expect(typeof result.bun?.id).toBe('string');
-    expect(result.bun?.id).not.toBe(mockBunInConstructor.id);
+    expect(result.bun).toMatchObject({
+      ...newBun,
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+      id: expect.any(String),
+    });
+    expect(result.bun).not.toMatchObject({ id: mockBunInConstructor.id });
     expect(result.ingredients).toEqual([mockMainInConstructor]);
   });
 
