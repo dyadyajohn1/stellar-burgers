@@ -23,7 +23,7 @@ export const BurgerIngredientUI = memo(function BurgerIngredientUI({
       <Link className={styles.article} to={`/ingredients/${_id}`} state={locationState}>
         {count > 0 && <Counter count={count} />}
         <img src={image} alt="картинка ингредиента." />
-        <div className={`${styles.cost} mt-2 mb-2`}>
+        <div className={`${styles.cost} mt-2 mb-2`} data-testid="ingredient-cost">
           <p className="text text_type_digits-default mr-2">{price}</p>
           <CurrencyIcon type="primary" />
         </div>

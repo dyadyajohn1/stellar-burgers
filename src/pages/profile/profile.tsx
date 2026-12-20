@@ -57,7 +57,7 @@ export const Profile = (): React.JSX.Element => {
         setFormValue((prevState) => ({ ...prevState, password: '' }));
       })
       .catch(() => {
-        // текст ошибки
+        // ошибка уже в store
       });
   };
 

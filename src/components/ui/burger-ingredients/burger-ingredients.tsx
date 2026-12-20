@@ -35,7 +35,7 @@ export const BurgerIngredientsUI = memo(function BurgerIngredientsUI({
             </Tab>
           </ul>
         </nav>
-        <div className={styles.content}>
+        <div className={styles.content} data-testid="ingredients-content">
           <IngredientsCategory
             title="Булки"
             titleRef={titleBunRef}
